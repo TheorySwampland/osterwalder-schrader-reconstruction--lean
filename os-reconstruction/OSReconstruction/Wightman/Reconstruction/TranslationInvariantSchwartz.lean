@@ -694,7 +694,7 @@ theorem iteratedFDeriv_cutoff_compl_radius_add_one_eq_zero_on_closedBall {m l : 
         iteratedFDerivWithin ℝ l g Set.univ x =
           iteratedFDerivWithin ℝ l (fun _ : Fin m → ℝ => (0 : ℂ)) Set.univ x :=
       (hEq.filter_mono inf_le_left).iteratedFDerivWithin_eq hx0 l
-    simpa [iteratedFDerivWithin_univ, iteratedFDeriv_zero_fun] using hiterWithin
+    simpa [iteratedFDerivWithin_univ, iteratedFDeriv_fun_zero] using hiterWithin
   simpa [g] using hiter
 
 theorem norm_iteratedFDeriv_cutoff_compl_radius_le_uniform {m n : ℕ} :

@@ -1127,7 +1127,7 @@ theorem VanishesToInfiniteOrderOnCoincidence.one_add_norm_pow_mul_norm_le_pairDi
           gcongr
   have hrem :=
     taylor_mean_remainder_bound (f := g) (a := (0 : ℝ)) (b := 1)
-      (C := (A / (1 + ‖x‖) ^ N) * ‖v‖ ^ (m + 1)) (x := 1) (n := m) (by norm_num)
+      (C := (A / (1 + ‖x‖) ^ N) * ‖v‖ ^ (m + 1)) (x := 1) (n := m)
       (hg_contDiff (m + 1)).contDiffOn (by simp) hderiv_bound
   have hv :
       ‖v‖ = ‖x i - x j‖ := by
@@ -1325,7 +1325,7 @@ theorem VanishesToInfiniteOrderOnCoincidence.weighted_pairDifference_bound_expli
           gcongr
   have hrem :=
     taylor_mean_remainder_bound (f := g) (a := (0 : ℝ)) (b := 1)
-      (C := (A / (1 + ‖x‖) ^ N) * ‖v‖ ^ (m + 1)) (x := 1) (n := m) (by norm_num)
+      (C := (A / (1 + ‖x‖) ^ N) * ‖v‖ ^ (m + 1)) (x := 1) (n := m)
       (hg_contDiff (m + 1)).contDiffOn (by simp) hderiv_bound
   have hv :
       ‖v‖ = ‖x i - x j‖ := by
@@ -1486,7 +1486,7 @@ theorem VanishesToInfiniteOrderOnCoincidence.zero {d n : ℕ} :
     VanishesToInfiniteOrderOnCoincidence (0 : SchwartzNPoint d n) := by
   intro k x hx
   exact congrFun
-    (iteratedFDeriv_zero_fun (𝕜 := ℝ) (n := k)
+    (iteratedFDeriv_fun_zero (𝕜 := ℝ) (n := k)
       (E := NPointDomain d n) (F := ℂ)) x
 
 theorem VanishesToInfiniteOrderOnCoincidence.add {d n : ℕ}
@@ -1787,9 +1787,9 @@ theorem contDiff_timeReflectionN {m : WithTop ℕ∞} :
   simp only [timeReflectionN, timeReflection]
   by_cases hj : j = 0
   · subst hj; simp only [ite_true]
-    exact (contDiff_apply_apply ℝ ℝ i (0 : Fin (d + 1))).neg
+    exact (contDiff_apply_apply ℝ i (0 : Fin (d + 1))).neg
   · simp only [if_neg hj]
-    exact contDiff_apply_apply ℝ ℝ i j
+    exact contDiff_apply_apply ℝ i j
 
 section TimeReflectSchwartz
 variable {d}

@@ -961,7 +961,7 @@ theorem proofideas_exists_iteratedLineDeriv_pair_flat_bound
             exact mul_le_mul_of_nonneg_left (hLpow_all (m + 1)) hcoeff_nonneg
   have hrem :=
     taylor_mean_remainder_bound (f := g) (a := (0 : ℝ)) (b := 1)
-      (C := (A * ∏ i, ‖u i‖) * ‖v‖ ^ (m + 1)) (x := 1) (n := m) (by norm_num)
+      (C := (A * ∏ i, ‖u i‖) * ‖v‖ ^ (m + 1)) (x := 1) (n := m)
       (hg_contDiff (m + 1)).contDiffOn (by simp) hderiv_bound
   have hdist :
       ‖v‖ ≤ ‖x a - x b‖ := by

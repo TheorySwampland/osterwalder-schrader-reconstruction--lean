@@ -1099,7 +1099,7 @@ theorem norm_le_infDist_pow_of_flat_on_closed_of_uniform_iteratedFDeriv_bound
           gcongr
   have hrem :=
     taylor_mean_remainder_bound (f := g) (a := (0 : ℝ)) (b := 1)
-      (C := A * ‖v‖ ^ (m + 1)) (x := 1) (n := m) (by norm_num)
+      (C := A * ‖v‖ ^ (m + 1)) (x := 1) (n := m)
       (hg_contDiff (m + 1)).contDiffOn (by simp) hderiv_bound
   have hg_one : g 1 = f x := by
     simp [g, L, v, ContinuousLinearMap.smulRight_apply, sub_eq_add_neg,
