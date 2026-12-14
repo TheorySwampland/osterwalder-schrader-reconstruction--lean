@@ -13,25 +13,16 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 
+[[require]]
+name = "constructive_qft_comparator"
+git = "https://github.com/ACACIA0047/constructive-qft-comparator.git"
+rev = "4bc5a05d6120160a4e9ecd4424a2bf5c6df6bc07"
+
 [[lean_lib]]
 name = "OSReconstruction"
 
 [[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
 name = "Solution"
-srcDir = "verification"
-roots = ["Definitions", "WightmanBridge", "OSBridge", "ReverseBridge", "Solution"]
-
-# Read the comparator's statement sources from a sibling checkout.
-# Lake places their build artifacts in this project's .lake directory.
-[[lean_lib]]
-name = "ComparatorInput"
-srcDir = "../constructive-qft-comparator"
-roots = ["QFTInfra"]
-globs = ["QFTInfra.+"]
-leanOptions.autoImplicit = false
-leanOptions.relaxedAutoImplicit = false
-
-[[lean_lib]]
-name = "WickRotation"
-srcDir = "verification"
-roots = ["WickRotationEquivalence", "WickRotation"]

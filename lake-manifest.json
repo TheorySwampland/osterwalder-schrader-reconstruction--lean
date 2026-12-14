@@ -3,6 +3,18 @@
   "packagesDir": ".lake/packages",
   "packages": [
     {
+      "url": "https://github.com/ACACIA0047/constructive-qft-comparator.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "4bc5a05d6120160a4e9ecd4424a2bf5c6df6bc07",
+      "name": "constructive_qft_comparator",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "4bc5a05d6120160a4e9ecd4424a2bf5c6df6bc07",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
       "url": "https://github.com/leanprover-community/mathlib4.git",
       "type": "git",
       "subDir": null,
