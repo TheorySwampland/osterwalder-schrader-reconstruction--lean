@@ -97,7 +97,7 @@ theorem euclideanDensity_zeroGap_reproducesZeroDiagonal
       (SchwartzMap.integralCLM Complex (volume : Measure (SpacetimeDim d))).continuous
   have hpair (phi : SchwartzSpacetime d) :
       OS.S 1 (J phi) = H.kernel 0 * ∫ x : NPointDomain d 1, onePointToFin1CLM d phi x := by
-    refine (SchwartzMap.dense_hasCompactSupport (m := d + 1)).induction ?_
+    refine (SchwartzMap.dense_hasCompactSupport_fin (m := d + 1)).induction ?_
       (isClosed_eq ((OsterwalderSchraderAxioms.schwingerCLM (d := d) OS 1
         ).continuous.comp J.continuous) hRight) phi
     intro psi hpsi

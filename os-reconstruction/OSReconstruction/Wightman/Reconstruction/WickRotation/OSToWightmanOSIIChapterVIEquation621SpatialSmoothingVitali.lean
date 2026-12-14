@@ -191,7 +191,7 @@ theorem norm_flatDistribution_le_weightedL1_of_smoothedStageValue_tendsto_bound
     hgood_closed.closure_subset_iff.mpr hcompact_good
   have hphi : phi ∈ good := by
     apply hclosure
-    rw [SchwartzMap.dense_hasCompactSupport.closure_eq]
+    rw [SchwartzMap.dense_hasCompactSupport_fin.closure_eq]
     exact Set.mem_univ phi
   simpa [good, T, P] using hphi
 

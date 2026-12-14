@@ -38,7 +38,7 @@ theorem dense_compact_schwartz :
     change phi (c.symm (c x)) = phi x
     rw [c.symm_apply_apply]
   have hd := hsurj.denseRange.dense_image C.continuous
-    (SchwartzMap.dense_hasCompactSupport (m := m))
+    (SchwartzMap.dense_hasCompactSupport_fin (m := m))
   apply hd.mono
   rintro phi ⟨psi, hpsi, rfl⟩
   exact hpsi.comp_homeomorph c.toHomeomorph

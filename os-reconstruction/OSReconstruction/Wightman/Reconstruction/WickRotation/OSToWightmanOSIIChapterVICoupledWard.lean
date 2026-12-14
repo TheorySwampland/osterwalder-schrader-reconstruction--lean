@@ -180,7 +180,7 @@ theorem coupledTimeSlice_boost_tensor
       simp only [Function.comp_apply, section43TimeSpatialTensorCLM_apply,
         section43NPointTimeSpatialTensor, ContinuousLinearEquiv.apply_symm_apply]]
     exact h
-  refine (SchwartzMap.dense_hasCompactSupport (m := k)).induction
+  refine (SchwartzMap.dense_hasCompactSupport_fin (m := k)).induction
     (fun psi hpsi => G.coupledTimeSlice_boost_tensor_compact H a y hy psi chi hpsi)
     (isClosed_eq
       ((J.continuous.comp (osiiCoupledBoostDeriv d k a).continuous).comp hT)

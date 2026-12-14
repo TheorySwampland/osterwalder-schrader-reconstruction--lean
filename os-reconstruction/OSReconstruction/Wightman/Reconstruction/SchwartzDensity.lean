@@ -82,7 +82,7 @@ theorem _root_.SchwartzMap.tendsto_bump_truncation_nhds {m : ℕ}
   exact h
 
 /-- Compactly supported Schwartz functions are dense in Schwartz space. -/
-theorem _root_.SchwartzMap.dense_hasCompactSupport {m : ℕ} :
+theorem _root_.SchwartzMap.dense_hasCompactSupport_fin {m : ℕ} :
     Dense {f : SchwartzMap (Fin m → ℝ) ℂ | HasCompactSupport (f : (Fin m → ℝ) → ℂ)} := by
   intro f
   rw [mem_closure_iff_seq_limit]

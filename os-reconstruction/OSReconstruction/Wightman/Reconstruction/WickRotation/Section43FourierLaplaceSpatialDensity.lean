@@ -21,7 +21,7 @@ abbrev Section43SpatialSpace (d n : ℕ) :=
   EuclideanSpace ℝ (Fin n × Fin d)
 
 /-- Flatten the spatial Euclidean block to ordinary finite real coordinates.
-This is the bridge to `SchwartzMap.dense_hasCompactSupport`, which is stated on
+This is the bridge to `SchwartzMap.dense_hasCompactSupport_fin`, which is stated on
 `Fin m → ℝ`. -/
 noncomputable def section43SpatialFlatCLE (d n : ℕ) :
     Section43SpatialSpace d n ≃L[ℝ] (Fin (n * d) → ℝ) :=
@@ -93,7 +93,7 @@ def Section43SpatialCompactSource (d n : ℕ) :=
     HasCompactSupport (κ : Section43SpatialSpace d n → ℂ)}
 
 /-- Compactly supported Schwartz functions are dense on the Section 4.3 spatial
-block.  This transports `SchwartzMap.dense_hasCompactSupport` from
+block.  This transports `SchwartzMap.dense_hasCompactSupport_fin` from
 `Fin (n*d) → ℝ` through `section43SpatialFlatCLE`. -/
 theorem dense_section43Spatial_hasCompactSupport (d n : ℕ) :
     Dense
@@ -109,7 +109,7 @@ theorem dense_section43Spatial_hasCompactSupport (d n : ℕ) :
     {κ | HasCompactSupport (κ : E → ℂ)}
   have hflat : Dense Sflat := by
     simpa [Sflat, P] using
-      (SchwartzMap.dense_hasCompactSupport (m := n * d))
+      (SchwartzMap.dense_hasCompactSupport_fin (m := n * d))
   have hT_denseRange :
       DenseRange (T : SchwartzMap P ℂ → SchwartzMap E ℂ) :=
     (section43SpatialFlatSchwartzCLE d n).symm.surjective.denseRange
