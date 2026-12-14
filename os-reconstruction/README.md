@@ -57,10 +57,12 @@ Operator/GNS reconstruction is not an endpoint of this package.
 
 ## Build and Verify
 
-Install Lean using elan. The toolchain is pinned to Lean 4.35.0-rc4; Lake dependency
-revisions are pinned in `lake-manifest.json`.
+Install Lean using elan. This migration pins Lean 4.37.0-rc1 and Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. Run `bash prepare.sh` after checkout or after replacing the local GaussianField dependency. It applies the two `MultilinearMap` API changes in `GaussianField.patch` to that dependency.
+
+With a matching Mathlib cache configured in `.lake/package-overrides.json`, skip the cache download.
 
 ```sh
+bash prepare.sh
 lake exe cache get
 bash verification/check.sh full
 ```

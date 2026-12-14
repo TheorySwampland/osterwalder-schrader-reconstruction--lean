@@ -4,7 +4,7 @@ A Lean 4 formalization of the **Osterwalder-Schrader reconstruction theorem**,
 built on [Mathlib](https://github.com/leanprover-community/mathlib4).
 
 The verified proof package is **[`os-reconstruction/`](os-reconstruction/)**: a
-self-contained source distribution pinned to Lean 4.33.0-rc1, with a Lean
+local migration pinned to Lean 4.37.0-rc1, with a Lean
 contract guard, no `sorry`, and no project axioms. Its three reconstruction
 theorems are checked by the standard Lean Comparator against an independent
 Mathlib-only statement of the axioms. Start from

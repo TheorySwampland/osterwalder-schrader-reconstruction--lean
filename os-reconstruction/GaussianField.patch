@@ -1,0 +1,22 @@
+diff --git a/GeneralResults/SeparatelyContMultilinear.lean b/GeneralResults/SeparatelyContMultilinear.lean
+index dc94a9e..90678f9 100644
+--- a/GeneralResults/SeparatelyContMultilinear.lean
++++ b/GeneralResults/SeparatelyContMultilinear.lean
+@@ -54,7 +54,7 @@ seminorms is continuous) gives a uniform bound, contradicting the extraction. -/
+ theorem multilinear_continuous_of_separatelyContinuous
+     [BaireSpace E] [FirstCountableTopology E]
+     {n : ℕ}
+-    (Phi : MultilinearMap 𝕜 (fun _ : Fin n => E) 𝕜)
++    (Phi : MultilinearMap (RingHom.id 𝕜) (fun _ : Fin n => E) 𝕜)
+     (hPhi : ∀ (i : Fin n) (fs : Fin n → E),
+       Continuous (fun f => Phi (Function.update fs i f))) :
+     Continuous Phi := by
+@@ -207,7 +207,7 @@ Schwartz spaces, and DyninMityaginSpaces (metrizable via countable seminorms). -
+ theorem exists_continuousMultilinear_ofSeparatelyContinuous
+     [BaireSpace E] [FirstCountableTopology E]
+     {n : ℕ}
+-    (Phi : MultilinearMap 𝕜 (fun _ : Fin n => E) 𝕜)
++    (Phi : MultilinearMap (RingHom.id 𝕜) (fun _ : Fin n => E) 𝕜)
+     (hPhi : ∀ (i : Fin n) (fs : Fin n → E),
+       Continuous (fun f => Phi (Function.update fs i f))) :
+     ∃ PhiCont : ContinuousMultilinearMap 𝕜 (fun _ : Fin n => E) 𝕜,
