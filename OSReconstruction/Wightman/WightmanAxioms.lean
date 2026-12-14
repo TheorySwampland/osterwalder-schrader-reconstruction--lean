@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import GeneralResults.NuclearExtensionComplex
-public import GeneralResults.SeparatelyContMultilinear
+public import OSReconstruction.Vendor.SeparatelyContMultilinear
 public import OSReconstruction.SCV.SchwartzComplete
 public import Init
 public import OSReconstruction.Wightman.Spacetime.Metric

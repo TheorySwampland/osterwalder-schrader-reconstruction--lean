@@ -4,14 +4,13 @@
 
 ## Build
 
-Use elan with Lean `v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib, GaussianField and the QFT comparator.
+Use elan with Lean `v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib, GaussianField and the QFT comparator. If you have no shared Mathlib cache, run `lake exe cache get` first.
 
 ```sh
-bash prepare.sh
 lake build
 ```
 
-Run [prepare.sh](prepare.sh) once per checkout of GaussianField. It applies a [two-line API patch](GaussianField.patch) to that local dependency. Lake reports the resulting local changes. Without a shared Mathlib cache, run `lake exe cache get` before building.
+The [separate continuity proof](OSReconstruction/Vendor/SeparatelyContMultilinear.lean) is vendored from [GaussianField](https://github.com/mrdouglasny/gaussian-field/blob/e28a381288f0c6cdd275f9fd84cfb1b20feea957/GeneralResults/SeparatelyContMultilinear.lean) with two `MultilinearMap` calls adapted to Lean 4.37.
 
 ## Comparator
 
