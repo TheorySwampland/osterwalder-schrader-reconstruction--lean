@@ -631,7 +631,7 @@ theorem forwardConeAbs_salient (d n : ℕ) [NeZero d] :
             exact hj.2
           linarith [hj2, hQ]
         have h_le : spatial_sq_sum y ≤ time_sq y :=
-          closure_minimal h_on_cone (isClosed_le hS_cont hT_cont) hy
+          closure_minimal (fun {_} hw => h_on_cone _ hw) (isClosed_le hS_cont hT_cont) hy
         have h_time_sq_zero : time_sq y = 0 := by
           show (y j 0 - (if h : j.val = 0 then 0 else y ⟨j.val - 1, by omega⟩ 0)) ^ 2 = 0
           rw [h_time_diff_zero j]

@@ -677,7 +677,8 @@ theorem spectralSemigroupComplex_jointlyContinuousOn
     (hspec : spectrum ℝ A ⊆ Set.Icc 0 1) :
     ContinuousOn (fun p : ℂ × H => spectralSemigroupComplex A hA hA_nonneg hspec p.1 p.2)
       ({z : ℂ | 0 < z.re} ×ˢ Set.univ) := by
-  exact ((spectralSemigroupComplex_continuousOn A hA hA_nonneg hspec).comp continuousOn_fst
-    (fun p hp => hp.1)).clm_apply continuousOn_snd
+  refine ((spectralSemigroupComplex_continuousOn A hA hA_nonneg hspec).comp continuousOn_fst
+    ?_).clm_apply continuousOn_snd
+  exact fun _ hp => hp.1
 
 end ContinuousLinearMap
