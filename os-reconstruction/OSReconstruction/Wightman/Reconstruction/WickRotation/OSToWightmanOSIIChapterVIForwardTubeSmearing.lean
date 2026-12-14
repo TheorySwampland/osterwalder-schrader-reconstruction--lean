@@ -160,10 +160,11 @@ theorem spatialSmearing_integrand_continuousOn
     ContinuousOn (fun p : (Fin k -> Complex) × Section43SpatialSpace d k =>
       H.kernel (osiiForwardTubeTimeSpatialPoint p.1 p.2) * chi p.2)
       (SCV.TubeDomain (osiiTimePositiveCone k) ×ˢ univ) := by
-  exact (H.holomorphic.continuousOn.comp
+  refine (H.holomorphic.continuousOn.comp
     osiiForwardTubeTimeSpatialPoint_continuous.continuousOn
-    (fun p hp => osiiForwardTubeTimeSpatialPoint_mem p.1 hp.1 p.2)).mul
+    ?_).mul
       (chi.continuous.comp continuous_snd).continuousOn
+  exact fun p hp => osiiForwardTubeTimeSpatialPoint_mem p.1 hp.1 p.2
 
 theorem spatialSmearing_compact_domination
     (H : OSIIReducedForwardTubeBoundaryData W)

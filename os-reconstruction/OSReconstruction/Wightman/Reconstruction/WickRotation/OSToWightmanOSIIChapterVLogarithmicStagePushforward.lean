@@ -66,7 +66,7 @@ noncomputable def principalLogPushforwardStage
     intro chi
     change DifferentiableOn Complex
       (fun z : OSIITimeGapSpace k => L.distribution (osiiPrincipalLog z) chi)
-      (osiiTimeRightHalfPlane k ∩ fun z => osiiPrincipalLog z ∈ L.carrier)
+      (osiiTimeRightHalfPlane k ∩ osiiPrincipalLog ⁻¹' L.carrier)
     exact (L.weaklyHolomorphic chi).comp
       ((osiiPrincipalLog_differentiableOn_rightHalfPlane k).mono
         Set.inter_subset_left)

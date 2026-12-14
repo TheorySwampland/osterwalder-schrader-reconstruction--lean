@@ -984,7 +984,7 @@ noncomputable def vi2NormalizedStage
       exact differentiable_id.add_const _
     have hcomp :=
       (A.weaklyHolomorphic chi).comp
-        hshift.differentiableOn
+        hshift.differentiableOn (s := osiiVI2Shift k epsilon ⁻¹' A.carrier)
           (fun _ hzeta => hzeta)
     unfold vi2NormalizedDistribution
     exact hcomp.const_mul (osiiVI2Normalization t k epsilon : Complex)

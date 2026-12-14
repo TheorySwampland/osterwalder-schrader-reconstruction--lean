@@ -26,6 +26,7 @@ theorem orderedBox_isCompact (M δ : ℝ) : IsCompact (orderedBox d n M δ) := b
       ∀ i, 1 ≤ z i 0 ∧ ∀ j, i < j → δ ≤ z j 0 - z i 0} := by
     simp only [Set.setOf_forall]
     refine isClosed_iInter fun i => ?_
+    rw [Set.ofPred_and]
     refine (isClosed_le (continuous_const (y := (1 : ℝ)))
       (show Continuous (fun z : NPointDomain d n => z i 0) from by fun_prop)).inter ?_
     change IsClosed {z : NPointDomain d n | ∀ j, i < j → δ ≤ z j 0 - z i 0}

@@ -211,14 +211,12 @@ theorem osiiStep4MultiGapTargetCoeff_mem_equation66_narrowSector
       simp [zeta, osiiStep4MultiGapImaginaryBlock,
         osiiStep4ComplexOfRealImag, Complex.div_re]
     rw [hre, abs_zero]
-    dsimp [xi, osiiStep4MultiGapRealBlock]
     positivity
   · intro j
     have hre : (zeta (Fin.succ j)).re = 0 := by
       simp [zeta, osiiStep4MultiGapImaginaryBlock,
         osiiStep4ComplexOfRealImag]
     rw [hre, abs_zero, zero_div]
-    dsimp [xi, osiiStep4MultiGapRealBlock]
     positivity
   · have hsmall := hcoordSmall i 0
     have hdT_one : 1 < (d : Real) * T := by

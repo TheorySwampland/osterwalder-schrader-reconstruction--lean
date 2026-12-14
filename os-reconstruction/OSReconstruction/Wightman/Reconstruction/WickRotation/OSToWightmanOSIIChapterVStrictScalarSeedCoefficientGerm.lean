@@ -194,9 +194,7 @@ theorem coefficientGerm_differentiableOn
         B.extension chi
           (osiiStrictCoefficientLocalInverseLift P q))
       (Metric.ball (0 : Fin n -> Complex) P.radius ∩
-        fun q =>
-          osiiAxisPairLogDomain
-            (osiiStrictCoefficientLocalInverseLift P q)) r
+        osiiStrictCoefficientLocalInverseLift P ⁻¹' osiiAxisPairLogDomain) r
   simpa only [Function.comp_def] using
     DifferentiableWithinAt.comp r hGamma
       (hlift.mono Set.inter_subset_left)

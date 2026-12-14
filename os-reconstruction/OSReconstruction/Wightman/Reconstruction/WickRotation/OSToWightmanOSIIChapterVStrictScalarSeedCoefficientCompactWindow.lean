@@ -33,6 +33,7 @@ theorem isClosed_osiiCoefficientClosedFlatImaginaryUnion
     simp [osiiCoefficientClosedFlatImaginaryUnion]]
   apply isClosed_iUnion_of_finite
   intro i
+  rw [Set.ofPred_and]
   apply IsClosed.inter
   · have hcontinuous :
         Continuous (fun y : ι -> Real => |y i|) :=
