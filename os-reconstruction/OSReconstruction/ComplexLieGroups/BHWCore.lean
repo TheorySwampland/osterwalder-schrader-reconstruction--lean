@@ -64,7 +64,7 @@ theorem complexLorentzAction_inv (Λ : ComplexLorentzGroup d)
 
 /-- Forward tube openness. -/
 theorem isOpen_forwardTube : IsOpen (ForwardTube d n) := by
-  simp only [ForwardTube, BHW.InOpenForwardCone, Set.setOf_forall]
+  simp only [ForwardTube, BHW.InOpenForwardCone, Set.ofPred_forall, Set.ofPred_and]
   apply isOpen_iInter_of_finite; intro k
   have hcont : ∀ μ : Fin (d + 1), Continuous (fun z : Fin n → Fin (d + 1) → ℂ =>
       (z k μ - (if _ : (k : ℕ) = 0 then 0 else z ⟨(k : ℕ) - 1, by omega⟩) μ).im) := by
@@ -79,7 +79,7 @@ theorem isOpen_forwardTube : IsOpen (ForwardTube d n) := by
   apply IsOpen.inter
   · exact isOpen_lt continuous_const (hcont 0)
   · exact isOpen_lt
-      (continuous_finset_sum _ fun μ _ => (continuous_const.mul ((hcont μ).pow 2)))
+      (continuous_finsetSum _ fun μ _ => (continuous_const.mul ((hcont μ).pow 2)))
       continuous_const
 
 /-- Differentiability in second argument (z). -/

@@ -95,7 +95,7 @@ theorem lorentzPermSector_isPreconnected (π : Equiv.Perm (Fin n)) :
     apply continuous_pi
     intro μ
     simp only [complexLorentzAction]
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro ν _
     apply Continuous.mul
     · have hval : Continuous (fun (p : ComplexLorentzGroup d × (Fin n → Fin (d + 1) → ℂ)) =>

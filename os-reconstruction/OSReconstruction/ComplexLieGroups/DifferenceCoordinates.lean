@@ -260,7 +260,7 @@ theorem isOpen_inOpenForwardCone :
     IsOpen {η : Fin (d + 1) → ℝ | InOpenForwardCone d η} :=
   IsOpen.inter
     (isOpen_lt continuous_const (continuous_apply 0))
-    (isOpen_lt (continuous_finset_sum _ (fun μ _ =>
+    (isOpen_lt (continuous_finsetSum _ (fun μ _ =>
       (continuous_const.mul ((continuous_apply μ).pow 2)))) continuous_const)
 
 /-- The product forward cone is open. -/

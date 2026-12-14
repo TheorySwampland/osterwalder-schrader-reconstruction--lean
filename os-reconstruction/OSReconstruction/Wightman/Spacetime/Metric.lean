@@ -189,7 +189,7 @@ theorem transpose_eq : (minkowskiMatrix d)ᵀ = minkowskiMatrix d := by
 /-- The Minkowski matrix is its own inverse: η² = I -/
 theorem mul_self : minkowskiMatrix d * minkowskiMatrix d = 1 := by
   ext i j
-  simp only [minkowskiMatrix, mul_apply, diagonal_apply, one_apply]
+  simp only [minkowskiMatrix, Matrix.mul_apply, diagonal_apply, Matrix.one_apply]
   by_cases hij : i = j
   · subst hij
     simp [MinkowskiSpace.metricSignature_mul_self]

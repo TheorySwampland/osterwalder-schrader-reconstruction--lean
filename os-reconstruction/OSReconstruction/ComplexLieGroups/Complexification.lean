@@ -244,7 +244,7 @@ theorem isClosed_range_val :
       intro μ ν
       have hcont : Continuous (fun M : Matrix (Fin (d + 1)) (Fin (d + 1)) ℂ =>
           ∑ α : Fin (d + 1), (minkowskiSignature d α : ℂ) * M α μ * M α ν) := by
-        apply continuous_finset_sum Finset.univ
+        apply continuous_finsetSum Finset.univ
         intro α _
         have hentryμ : Continuous (fun M : Matrix (Fin (d + 1)) (Fin (d + 1)) ℂ => M α μ) :=
           (continuous_apply μ).comp (continuous_apply α)

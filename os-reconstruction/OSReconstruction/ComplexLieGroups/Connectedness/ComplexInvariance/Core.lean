@@ -555,7 +555,7 @@ theorem near_identity_invariance (n : ℕ)
   have hexp_action_cont : Continuous (fun A : Matrix (Fin (d + 1)) (Fin (d + 1)) ℂ =>
       (fun k (μ : Fin (d + 1)) => ∑ ν, (exp A : Matrix _ _ ℂ) μ ν * z k ν)) := by
     apply continuous_pi; intro k; apply continuous_pi; intro μ
-    apply continuous_finset_sum; intro ν _
+    apply continuous_finsetSum; intro ν _
     refine Continuous.mul ?_ continuous_const
     exact (continuous_apply ν).comp ((continuous_apply μ).comp NormedSpace.exp_continuous)
   have h0_in_FT : (fun k (μ : Fin (d + 1)) =>
@@ -607,7 +607,7 @@ theorem uniform_near_identity_invariance (n : ℕ)
       (fun k (μ : Fin (d + 1)) =>
         ∑ ν, (exp p.1 : Matrix _ _ ℂ) μ ν * p.2 k ν)) := by
     apply continuous_pi; intro k; apply continuous_pi; intro μ
-    apply continuous_finset_sum; intro ν _
+    apply continuous_finsetSum; intro ν _
     refine Continuous.mul ?_ ?_
     · -- Continuous (fun a => (exp a.1) μ ν)
       have h_exp_fst : Continuous (fun a : Matrix (Fin (d + 1)) (Fin (d + 1)) ℂ ×

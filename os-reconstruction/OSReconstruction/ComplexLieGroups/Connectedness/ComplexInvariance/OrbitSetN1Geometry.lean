@@ -959,7 +959,7 @@ lemma continuous_onePointQuadricFn_wScalarE0 (c : ℂ) :
     Continuous (fun z : Fin 1 → Fin (m + 2) → ℂ =>
       minkowskiColQuadric (m := m) (fun μ => z 0 μ) + c ^ 2) := by
   unfold minkowskiColQuadric
-  refine (continuous_finset_sum Finset.univ ?_).add continuous_const
+  refine (continuous_finsetSum Finset.univ ?_).add continuous_const
   intro μ _
   exact continuous_const.mul
     (((continuous_apply μ).comp (continuous_apply (0 : Fin 1))).pow 2)

@@ -74,7 +74,7 @@ theorem first_column_timelike (Λ : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) (h :
     Λ 0 0 ^ 2 = 1 + ∑ j ∈ Finset.univ.filter (· ≠ 0), Λ j 0 ^ 2 := by
   unfold IsLorentzMatrix at h
   have h00 : (Λᵀ * minkowskiMatrix d * Λ) 0 0 = (minkowskiMatrix d) 0 0 := by rw [h]
-  simp only [mul_apply, minkowskiMatrix, diagonal_apply, transpose_apply,
+  simp only [Matrix.mul_apply, minkowskiMatrix, diagonal_apply, transpose_apply,
     MinkowskiSpace.metricSignature, ite_true] at h00
   have hinner : ∀ j : Fin (d + 1),
       (∑ k : Fin (d + 1), Λ k 0 * (if k = j then (if k = 0 then (-1:ℝ) else 1) else 0)) =
@@ -135,7 +135,7 @@ theorem first_row_timelike (Λ : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ) (h : Is
       _ = minkowskiMatrix d := one_mul _
   -- Now extract the (0,0) entry of Λ η Λᵀ = η
   have h00 : (Λ * minkowskiMatrix d * Λᵀ) 0 0 = (minkowskiMatrix d) 0 0 := by rw [h']
-  simp only [mul_apply, minkowskiMatrix, diagonal_apply, transpose_apply,
+  simp only [Matrix.mul_apply, minkowskiMatrix, diagonal_apply, transpose_apply,
     MinkowskiSpace.metricSignature, ite_true] at h00
   have hinner : ∀ j : Fin (d + 1),
       (∑ k : Fin (d + 1), Λ 0 k * (if k = j then (if k = 0 then (-1:ℝ) else 1) else 0)) =
@@ -371,7 +371,7 @@ theorem inv {Λ : LorentzGroup d} (h : IsOrthochronous Λ) : IsOrthochronous Λ�
   -- The (0,0) entry of η Λᵀ η equals Λ₀₀ due to diagonal structure of η
   have hentry : (minkowskiMatrix d * Λ.valᵀ * minkowskiMatrix d) 0 0 = Λ.val 0 0 := by
     -- For diagonal η, (η Aᵀ η)₀₀ = η₀₀ · A₀₀ · η₀₀ = (-1)·A₀₀·(-1) = A₀₀
-    simp only [mul_apply, minkowskiMatrix, diagonal_apply, transpose_apply,
+    simp only [Matrix.mul_apply, minkowskiMatrix, diagonal_apply, transpose_apply,
       MinkowskiSpace.metricSignature]
     simp only [ite_true]
     -- The inner sum: only k=0 contributes (diagonal η)

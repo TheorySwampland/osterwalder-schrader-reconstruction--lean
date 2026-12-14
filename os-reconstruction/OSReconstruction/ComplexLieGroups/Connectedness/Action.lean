@@ -89,7 +89,7 @@ instance instContinuousSMulComplexLorentzCfg {d n : ℕ} :
     intro μ
     change Continuous (fun p : ComplexLorentzGroup d × (Fin n → Fin (d + 1) → ℂ) =>
       ∑ ν, p.1.val μ ν * p.2 k ν)
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro ν _
     apply Continuous.mul
     · have hval : Continuous

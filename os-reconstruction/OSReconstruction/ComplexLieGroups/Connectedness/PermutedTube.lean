@@ -104,7 +104,7 @@ theorem isConnected_extendedTube : IsConnected (ExtendedTube d n) := by
       apply continuous_pi
       intro μ
       simp only [complexLorentzAction]
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro ν _
       exact ((continuous_apply ν).comp ((continuous_apply μ).comp
         (ComplexLorentzGroup.continuous_val.comp continuous_fst))).mul
@@ -116,8 +116,8 @@ theorem isConnected_extendedTube : IsConnected (ExtendedTube d n) := by
 /-- The permuted forward tube is open (preimage of FT under continuous permutation). -/
 theorem isOpen_permutedForwardTube (π : Equiv.Perm (Fin n)) :
     IsOpen (PermutedForwardTube d n π) :=
-  isOpen_forwardTube.preimage (continuous_pi (fun k =>
-    continuous_pi (fun μ => (continuous_apply μ).comp (continuous_apply (π k)))))
+  isOpen_forwardTube.preimage (f := fun (z : Fin n → Fin (d + 1) → ℂ) k => z (π k))
+    (continuous_pi fun k => continuous_apply (π k))
 
 /-- The permuted extended tube is open (union of images of open sets under homeomorphisms). -/
 theorem isOpen_permutedExtendedTube :

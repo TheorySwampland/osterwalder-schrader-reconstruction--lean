@@ -99,7 +99,7 @@ theorem continuous_complexLorentzAction_fst {n : ℕ} (z : Fin n → Fin (d + 1)
   apply continuous_pi
   intro μ
   simp only [complexLorentzAction]
-  exact continuous_finset_sum Finset.univ
+  exact continuous_finsetSum Finset.univ
     (fun ν _ => (ComplexLorentzGroup.continuous_entry μ ν).mul continuous_const)
 
 /-- Orbit-set transport along an orbit relation:

@@ -78,7 +78,7 @@ theorem isOpen_jostSet : IsOpen (JostSet d n) := by
       Continuous g → IsOpen {x | IsSpacelike d (g x)} := by
     intro g hg
     exact isOpen_lt continuous_const
-      (continuous_finset_sum _ fun μ _ =>
+      (continuous_finsetSum _ fun μ _ =>
         continuous_const.mul (((continuous_apply μ).comp hg).pow 2))
   -- Rewrite JostSet as explicit intersection, then prove openness
   suffices h : JostSet d n =

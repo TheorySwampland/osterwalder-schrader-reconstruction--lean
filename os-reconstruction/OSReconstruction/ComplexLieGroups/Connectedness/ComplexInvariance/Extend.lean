@@ -133,9 +133,10 @@ theorem complex_lorentz_invariance (n : ℕ)
       have hΛ_eq : Λ = Λ₀ * Λ' := by rw [hΛ'_def, ← mul_assoc, mul_inv_cancel, one_mul]
       -- === Step 1: g ≡ 0 on D_{Λ'} by identity theorem ===
       have hg_holo : DifferentiableOn ℂ (fun z => F (complexLorentzAction Λ' z) - F z)
-          {z | z ∈ ForwardTube d n ∧ complexLorentzAction Λ' z ∈ ForwardTube d n} :=
-        (hF_holo.comp (differentiable_complexLorentzAction_snd Λ').differentiableOn
-          (fun z hz => hz.2)).sub (hF_holo.mono fun z hz => hz.1)
+          {z | z ∈ ForwardTube d n ∧ complexLorentzAction Λ' z ∈ ForwardTube d n} := by
+        refine (hF_holo.comp (differentiable_complexLorentzAction_snd Λ').differentiableOn
+          ?_).sub (hF_holo.mono fun z hz => hz.1)
+        exact fun _ hz => hz.2
       have hg_zero_near : (fun z => F (complexLorentzAction Λ' z) - F z) =ᶠ[𝓝 z₀] 0 := by
         apply Filter.eventuallyEq_iff_exists_mem.mpr
         exact ⟨U_unif ∩ {z | z ∈ ForwardTube d n ∧ complexLorentzAction Λ' z ∈ ForwardTube d n},
@@ -149,9 +150,10 @@ theorem complex_lorentz_invariance (n : ℕ)
           (d_lambda_convex Λ') hg_holo ⟨hz₀, hΛ'z₀⟩ hg_zero_near z ⟨hz, hΛ'z⟩)
       -- === Step 2: f ≡ 0 on D_Λ by identity theorem ===
       have hf_holo' : DifferentiableOn ℂ (fun z => F (complexLorentzAction Λ z) - F z)
-          {z | z ∈ ForwardTube d n ∧ complexLorentzAction Λ z ∈ ForwardTube d n} :=
-        (hF_holo.comp (differentiable_complexLorentzAction_snd Λ).differentiableOn
-          (fun z hz => hz.2)).sub (hF_holo.mono fun z hz => hz.1)
+          {z | z ∈ ForwardTube d n ∧ complexLorentzAction Λ z ∈ ForwardTube d n} := by
+        refine (hF_holo.comp (differentiable_complexLorentzAction_snd Λ).differentiableOn
+          ?_).sub (hF_holo.mono fun z hz => hz.1)
+        exact fun _ hz => hz.2
       have hf_zero_near : (fun z => F (complexLorentzAction Λ z) - F z) =ᶠ[𝓝 z₀] 0 := by
         apply Filter.eventuallyEq_iff_exists_mem.mpr
         refine ⟨{z | z ∈ ForwardTube d n ∧ complexLorentzAction Λ z ∈ ForwardTube d n} ∩

@@ -73,7 +73,7 @@ theorem continuous_complexLorentzAction_snd (Λ : ComplexLorentzGroup d) :
   apply continuous_pi
   intro μ
   simp only [complexLorentzAction]
-  exact continuous_finset_sum Finset.univ
+  exact continuous_finsetSum Finset.univ
     (fun ν _ => continuous_const.mul ((continuous_apply ν).comp (continuous_apply k)))
 
 /-- The action map z ↦ Λ·z is ℂ-differentiable (it is ℂ-linear in z). -/
