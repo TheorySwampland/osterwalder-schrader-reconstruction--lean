@@ -153,9 +153,9 @@ theorem osiiReducedToFullMomentum_mem_spectralRegion
   rintro _ ⟨y, hy, rfl⟩
   rw [osiiReducedToFullMomentum_pairing]
   apply hp
-  change BHW.ProductForwardConeReal d k
+  change
     (BHW.unflattenCfgReal k d
-      (flattenCLEquivReal k (d + 1) (BHW.reducedDiffMapReal (k + 1) d y)))
+      (flattenCLEquivReal k (d + 1) (BHW.reducedDiffMapReal (k + 1) d y))) ∈ BHW.ProductForwardConeReal d k
   have hflat : BHW.unflattenCfgReal k d
       (flattenCLEquivReal k (d + 1) (BHW.reducedDiffMapReal (k + 1) d y)) =
         BHW.reducedDiffMapReal (k + 1) d y := by
@@ -243,9 +243,9 @@ theorem fullFrequencyDistribution_fourierLaplace
     simpa [TubeDomainSetPi, ForwardConeAbs, _root_.InOpenForwardCone, hcast] using hz j.succ
   have hzred : BHW.flattenCfg k d (BHW.reducedDiffMap (k + 1) d z) ∈
       SCV.TubeDomain (osiiReducedForwardFlatCone d k) := by
-    change BHW.ProductForwardConeReal d k
+    change
       (BHW.unflattenCfgReal k d
-        (fun i => (BHW.flattenCfg k d (BHW.reducedDiffMap (k + 1) d z) i).im))
+        (fun i => (BHW.flattenCfg k d (BHW.reducedDiffMap (k + 1) d z) i).im)) ∈ BHW.ProductForwardConeReal d k
     have hflat : BHW.unflattenCfgReal k d
         (fun i => (BHW.flattenCfg k d (BHW.reducedDiffMap (k + 1) d z) i).im) =
           fun j mu => (BHW.reducedDiffMap (k + 1) d z j mu).im := by

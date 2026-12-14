@@ -96,7 +96,7 @@ theorem kernel_compactSubsetGrowth (P : OSIIReducedForwardTubeSpectralData d k)
       change y (finProdFinEquiv.symm (finProdFinEquiv (j, mu))).1
         (finProdFinEquiv.symm (finProdFinEquiv (j, mu))).2 = y j mu
       simp
-    change BHW.ProductForwardConeReal d k (BHW.unflattenCfgReal k d (e y))
+    change (BHW.unflattenCfgReal k d (e y)) ∈ BHW.ProductForwardConeReal d k
     rw [heq]
     exact h
   obtain ⟨C, N, hC, hbound⟩ := P.flatKernel_compactSubsetGrowth (e '' K)
@@ -135,7 +135,7 @@ theorem kernel_boundaryValue (P : OSIIReducedForwardTubeSpectralData d k)
       change eta (finProdFinEquiv.symm (finProdFinEquiv (j, mu))).1
         (finProdFinEquiv.symm (finProdFinEquiv (j, mu))).2 = eta j mu
       simp
-    change BHW.ProductForwardConeReal d k (BHW.unflattenCfgReal k d (e eta))
+    change (BHW.unflattenCfgReal k d (e eta)) ∈ BHW.ProductForwardConeReal d k
     rw [heq]
     exact heta
   have h := P.flatKernel_boundaryValue (e eta) he (_root_.flattenSchwartzNPoint (d := d) f)

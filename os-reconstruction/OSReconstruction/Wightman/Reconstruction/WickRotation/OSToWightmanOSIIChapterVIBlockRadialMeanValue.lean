@@ -362,7 +362,6 @@ theorem osiiStep4_nestedBlockRadialG_weighted_meanValue_zero_of_differentiableOn
       have he_symm (p : (Fin q → ℂ) × (Fin n → Fin q → ℂ)) :
           e.symm p = Fin.cons p.1 p.2 := by
         simp [e, MeasurableEquiv.piFinSuccAbove_symm_apply]
-        rfl
       let A : (Fin n → Fin q → ℂ) → ℝ := fun y =>
         ∏ i : Fin n, osiiStep4ComplexBlockRadialG q rho (y i)
       let P : (Fin q → ℂ) × (Fin n → Fin q → ℂ) → ℂ := fun p =>

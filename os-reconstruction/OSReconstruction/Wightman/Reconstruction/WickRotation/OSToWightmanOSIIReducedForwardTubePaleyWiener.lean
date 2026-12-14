@@ -108,7 +108,7 @@ theorem osiiProductForwardConeReal_salient (d m : Nat) :
           (w j 0) ^ 2
       linarith
     have hquad_closed : spatialSq y <= timeSq y :=
-      closure_minimal hcone_quad
+      closure_minimal (fun {_} hw => hcone_quad _ hw)
         (isClosed_le hspatial_cont htimeSq_cont) hy
     have hspatial_nonpos : spatialSq y <= 0 := by
       simpa [timeSq, htime j] using hquad_closed

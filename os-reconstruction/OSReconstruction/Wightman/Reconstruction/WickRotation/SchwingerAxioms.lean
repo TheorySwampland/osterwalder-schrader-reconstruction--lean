@@ -501,7 +501,7 @@ theorem continuous_hermitianReverse {d n : ℕ} :
   intro μ
   have hcoord : Continuous fun z : Fin n → Fin (d + 1) → ℂ => z (Fin.rev k) μ :=
     (continuous_apply μ).comp ((continuous_apply (Fin.rev k)).comp continuous_id)
-  simpa [hermitianReverse] using hcoord.star
+  exact Complex.continuous_conj.comp hcoord
 
 theorem isOpen_hermitianReverseOverlap {d n : ℕ} [NeZero d] :
     IsOpen (hermitianReverseOverlap (d := d) (n := n)) := by
@@ -1430,6 +1430,7 @@ theorem eq_zero_on_hermitianReverseOverlap_of_dual_permutedForwardTube_twist
     exact hjoin.somePath.source
   let V' : Set (NPointDomain d n) := {y | y ∈ V ∧ BHW.realEmbed y ∈ C}
   have hV'_open : IsOpen V' := by
+    change IsOpen (V ∩ BHW.realEmbed ⁻¹' C)
     refine (isOpen_hermitianRealOverlap (d := d) (n := n)).inter ?_
     exact hC_open.preimage (continuous_realEmbed (d := d) (n := n))
   have hV'_ne : V'.Nonempty := ⟨x, hx, hxC⟩
@@ -1550,7 +1551,7 @@ theorem bhw_real_hermitian_on_edge
       refine hExtend_cont.comp (continuous_realEmbed_rev (d := d) (n := n)).continuousOn ?_
       intro x hx
       exact hx.2
-    simpa [gV] using hbase.star
+    exact Complex.continuous_conj.comp_continuousOn hbase
   have hhVf_cont : ContinuousOn hVf V := by
     refine hExtend_cont.comp (continuous_realEmbed (d := d) (n := n)).continuousOn ?_
     intro x hx
@@ -1718,7 +1719,7 @@ theorem hermitianRealOverlap_nonempty_of_two_le
   rcases JostWitnessGeneralSigma.jostWitness_exists (d := d) (n := n) hd Fin.revPerm with
     ⟨x, _, hxET, hrevET⟩
   refine ⟨x, hxET, ?_⟩
-  change BHWCore.ExtendedTube d n (BHW.realEmbed (fun k => x (Fin.rev k)))
+  change BHW.realEmbed (fun k => x (Fin.rev k)) ∈ BHWCore.ExtendedTube d n
   exact hrevET
 
 /-- Unfold the constructed Wick-rotated Schwinger family inside the OS inner
@@ -2227,6 +2228,7 @@ theorem eq_zero_hermitianReverseOverlap_d1_forwardJost
   let FJ' : Set (NPointDomain 1 n) :=
     {y | y ∈ BHW.ForwardJostSet 1 n (by omega) ∧ BHW.realEmbed y ∈ C}
   have hFJ'_open : IsOpen FJ' := by
+    change IsOpen (BHW.ForwardJostSet 1 n (by omega) ∩ BHW.realEmbed ⁻¹' C)
     refine (BHW.isOpen_forwardJostSet (by omega : 1 ≤ 1)).inter ?_
     exact hC_open.preimage (continuous_realEmbed (d := 1) (n := n))
   have hFJ'_ne : FJ'.Nonempty := ⟨x0, hx0, hxC⟩

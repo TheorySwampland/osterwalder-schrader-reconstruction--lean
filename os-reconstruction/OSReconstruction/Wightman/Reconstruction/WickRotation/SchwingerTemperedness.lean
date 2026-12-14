@@ -1464,7 +1464,7 @@ theorem constructedSchwinger_tempered_zeroDiagonal (Wfn : WightmanFunctions d) (
   have hK_meas : MeasureTheory.AEStronglyMeasurable K MeasureTheory.volume :=
     bhw_euclidean_kernel_measurable Wfn
   by_cases hcoin : (CoincidenceLocus d n).Nonempty
-  · -- n ≥ 2: use WithSeminorms on ZeroDiagonalSchwartz + Seminorm.cont_withSeminorms_normedSpace
+  · -- n ≥ 2: use WithSeminorms on ZeroDiagonalSchwartz + WithSeminorms.continuous_normedSpace_rng
     -- Step 1: Get growth bound from WightmanFunctions
     obtain ⟨C_bd, N, q, hC_pos, hgrowth⟩ := (hasForwardTubeGrowth_of_wightman Wfn) n
     -- Step 2: WithSeminorms on ZeroDiagonalSchwartz d n (via induced topology)
@@ -1524,7 +1524,7 @@ theorem constructedSchwinger_tempered_zeroDiagonal (Wfn : WightmanFunctions d) (
     let C_sem_val : ℝ := C_bd * nR ^ N * (2 ^ (deg_M + q + 1) / (Nat.factorial q : ℝ)) * I_tail
     have hC_sem_nonneg : 0 ≤ C_sem_val := by positivity
     let C_sem : NNReal := ⟨C_sem_val, hC_sem_nonneg⟩
-    apply Seminorm.cont_withSeminorms_normedSpace ℂ hWS T
+    apply WithSeminorms.continuous_normedSpace_rng ℂ hWS T
     -- Use Finset.Iic (deg_M, q+1) since C_vanish uses (deg_M, q+1) seminorm
     refine ⟨Finset.Iic (deg_M, q + 1), C_sem, ?_⟩
     -- Prove: (normSeminorm ℂ ℂ).comp T ≤ C_sem • (Finset.Iic (deg_M, q+1)).sup
@@ -1734,7 +1734,7 @@ theorem constructedSchwinger_tempered_zeroDiagonal (Wfn : WightmanFunctions d) (
               hdom_int hpointwise
         _ = C_ptwise * sem_f * I_tail := by rw [MeasureTheory.integral_const_mul]
         _ = C_sem_val * sem_f := by simp only [C_ptwise, C_sem_val]; ring
-    -- Step 4e: Match the goal from Seminorm.cont_withSeminorms_normedSpace
+    -- Step 4e: Match the goal from WithSeminorms.continuous_normedSpace_rng
     -- Goal: ((normSeminorm ℂ ℂ).comp T) f ≤
     --   (↑C_sem • (Finset.Iic ...).sup ((schwartzSeminormFamily ..).comp subtype)) f
     -- LHS = ‖T f‖, RHS = C_sem_val * ((s.sup (sem.comp subtype)) f)

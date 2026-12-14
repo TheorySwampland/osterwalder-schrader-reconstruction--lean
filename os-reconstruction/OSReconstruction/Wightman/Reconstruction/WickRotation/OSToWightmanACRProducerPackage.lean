@@ -213,7 +213,7 @@ theorem zeroDiagonal_integral_continuous_of_ae_infDist_mul_pow_le_polynomial
   have hboundValue_nonneg : 0 ≤ boundValue := by
     positivity
   let boundNN : NNReal := ⟨boundValue, hboundValue_nonneg⟩
-  apply Seminorm.cont_withSeminorms_normedSpace ℂ hWS T
+  apply WithSeminorms.continuous_normedSpace_rng ℂ hWS T
   refine ⟨Finset.Iic (degree, m + 1), boundNN, ?_⟩
   rw [Seminorm.le_def]
   intro f
