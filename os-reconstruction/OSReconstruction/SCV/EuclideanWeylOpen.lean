@@ -224,7 +224,7 @@ theorem euclideanWeylOpenRepresentative_uniform_compact_bound
     let q : EuclideanSpace ℝ ι → ℝ := fun x =>
       ∑ i ∈ s, p i (euclideanReflectedTranslate x ρ)
     have hq_cont : Continuous q := by
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro i _hi
       exact
         ((schwartz_withSeminorms ℂ
@@ -618,7 +618,7 @@ theorem euclideanDistribution_representation_of_finite_partition_for_test
             simp [Finset.mul_sum]
       _ = ∑ i, ∫ x : EuclideanSpace ℝ ι, H x * localized i x := by
             simpa using
-              (MeasureTheory.integral_finset_sum
+              (MeasureTheory.integral_finsetSum
                 (s := (Finset.univ : Finset α))
                 (f := fun i => fun x : EuclideanSpace ℝ ι => H x * localized i x)
                 (by intro i _; exact hloc_int i))
@@ -691,7 +691,7 @@ theorem distribution_representation_of_finite_partition_for_test
             simp [Finset.mul_sum]
       _ = ∑ i, ∫ x : E, H x * localized i x := by
             simpa using
-              (MeasureTheory.integral_finset_sum
+              (MeasureTheory.integral_finsetSum
                 (s := (Finset.univ : Finset α))
                 (f := fun i => fun x : E => H x * localized i x)
                 (by intro i _; exact hloc_int i))
