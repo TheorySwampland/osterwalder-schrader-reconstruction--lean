@@ -1,0 +1,37 @@
+name = "OSReconstruction"
+version = "0.1.0"
+defaultTargets = ["OSReconstruction", "Solution"]
+
+[[require]]
+name = "GaussianField"
+git = "https://github.com/mrdouglasny/gaussian-field.git"
+rev = "e28a381288f0c6cdd275f9fd84cfb1b20feea957"
+subDir = "."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "OSReconstruction"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "verification"
+roots = ["Definitions", "WightmanBridge", "OSBridge", "ReverseBridge", "Solution"]
+
+# Read the comparator's statement sources from a sibling checkout.
+# Lake places their build artifacts in this project's .lake directory.
+[[lean_lib]]
+name = "ComparatorInput"
+srcDir = "../constructive-qft-comparator"
+roots = ["QFTInfra"]
+globs = ["QFTInfra.+"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "WickRotation"
+srcDir = "verification"
+roots = ["WickRotationEquivalence", "WickRotation"]

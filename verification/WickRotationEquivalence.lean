@@ -4,22 +4,17 @@ import QFTInfra.WickRotationReconstruction.Challenge
 /-!
 # Wick rotation and the QFT comparator
 
-The three equivalences use `type_of%` on the QFT comparator statements
-at f7e296b and the OSreconstruction propositions in `comparator/Definitions.lean`
-at cf0904e34a7c146a9f312f601e3707dca4a87697. The final axiom reports show
-that no challenge placeholder enters these proofs.
+These equivalences compare the three QFT statement types at `f7e296b`
+with the OS propositions in `verification/Definitions.lean` at
+`cf0904e34a7c146a9f312f601e3707dca4a87697`. Only the statement types
+are used. The axiom reports below cover these equivalences.
 
-From `os-reconstruction/` with the two local repositories side by side,
-use the QFT comparator's Mathlib environment for both sides.
+With `constructive-qft-comparator` beside this repository, run from the root:
 
 ```sh
-os="$PWD"
-out="$os/.lake/qft-equivalence"
-mkdir -p "$out"
-cd ../../constructive-qft-comparator
-lake build QFTInfra.WickRotationReconstruction.Challenge
-lake env lean -R "$os/verification/comparator" -o "$out/Definitions.olean" "$os/verification/comparator/Definitions.lean"
-LEAN_PATH="$out:$(lake env printenv LEAN_PATH)" lean "$os/verification/WickRotationEquivalence.lean"
+bash prepare.sh
+lake build +WickRotationEquivalence
+lake build WickRotation
 ```
 -/
 

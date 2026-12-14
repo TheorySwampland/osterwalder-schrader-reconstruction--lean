@@ -1,69 +1,38 @@
-# OSReconstruction
+# Osterwalder–Schrader reconstruction
 
-A Lean 4 formalization of the **Osterwalder-Schrader reconstruction theorem**,
-built on [Mathlib](https://github.com/leanprover-community/mathlib4).
+[Main.lean](OSReconstruction/Wightman/Reconstruction/Main.lean) proves three reconstruction theorems for a Hermitian scalar field in positive spatial dimension. [WickRotation.lean](verification/WickRotation.lean) gives proofs at the three statement types in the QFT comparator.
 
-The verified proof package is **[`os-reconstruction/`](os-reconstruction/)**: a
-local migration pinned to Lean 4.37.0-rc1, with a Lean
-contract guard, no `sorry`, and no project axioms. Its three reconstruction
-theorems are checked by the standard Lean Comparator against an independent
-Mathlib-only statement of the axioms. Start from
-[`os-reconstruction/README.md`](os-reconstruction/README.md).
+## Build
 
-## Depending on this repository
+Run from the repository root with elan. The project pins Lean `v4.37.0-rc1`, Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and GaussianField `e28a381288f0c6cdd275f9fd84cfb1b20feea957`.
 
-```toml
-[[require]]
-name = "OSReconstruction"
-git = "https://github.com/xiyin137/OSreconstruction.git"
-subDir = "os-reconstruction"
+```sh
+bash prepare.sh
+lake build
 ```
 
-`subDir` is required. The repository root is no longer a Lake package, so a
-`require` that omits it fails rather than resolving to something else.
+[prepare.sh](prepare.sh) applies [GaussianField.patch](GaussianField.patch) to the local dependency under `.lake/packages`. Run it again after replacing that checkout. Lake may report local changes there. The patch supplies the identity ring homomorphism to two multilinear maps.
 
-## The development tree
+A matching shared Mathlib cache can be selected with `.lake/package-overrides.json`. For a fresh checkout without that cache, run `lake exe cache get` after preparation and before building.
 
-The package was extracted from a development tree that used to live at the
-repository root, as a second Lake package also named `OSReconstruction`. Because
-the two shared a name, a `require` without `subDir` silently selected the older
-tree and its superseded specification.
+## QFT comparator
 
-That tree has been removed. It is preserved in history at
-[`135ed13`](https://github.com/xiyin137/OSreconstruction/tree/135ed13df64ab2ba777475358e8d66ee983c291b),
-which is also the comparison point used throughout
-[`os-reconstruction/docs/CONTRACT_CHANGES.md`](os-reconstruction/docs/CONTRACT_CHANGES.md).
+Place `constructive-qft-comparator` beside this checkout. The reference revision for the statements is `f7e296b784750dc144cdd0a16651ebf77c945851`. Lake reads the sibling sources and builds the required modules in this project's `.lake`.
 
-Two of its statements were found defective after extraction and are corrected in
-the package. Both are worth knowing about before reading anything written
-against the old tree:
+```sh
+lake build WickRotation
+```
 
-- **Forward-tube growth.** The old `spectrum_condition` bounded the analytic
-  continuation by `C(1+‖z‖)^N` on the *entire* forward tube. That clause is
-  unsatisfiable for the free field, so the hypothesis class it defined excluded
-  the intended models. The package states
-  `ForwardTubeAnalyticityCompactSubset` — polynomial in the real part, uniform
-  on compact sets of imaginary parts in the open cone — and carries positive
-  energy separately, in a mandatory `spectral_support` field.
-- **Euclidean growth.** The old `OSLinearGrowthCondition` used a single pair of
-  Sobolev orders `(s, s)` at every arity. At arity zero that conflicts with its
-  own normalization `S₀(f) = f(0)`, forcing `s = 0`. The package uses an
-  arity-linear condition whose order grows with `n`.
+The default build covers the production library and [Solution.lean](verification/Solution.lean). The additional target uses [WickRotationEquivalence.lean](verification/WickRotationEquivalence.lean) to transport those proofs to the comparator's types. Run `lake build +WickRotationEquivalence` to check the equivalences alone.
 
-`DEFINITIONS.md` went with it, being an index of files that no longer exist.
-The prose left at the root — `docs/`, `Proofideas/`, `communication/`,
-`history/`, `GAUSSIAN_FIELD_INTEGRATION.md`, and
-`os_reconstruction_lean_proof_notes.tex` — are working notes from that effort.
-They are kept for provenance, describe the old tree, and are not maintained.
+| Result | Proof in `OSReconstructionAudit` | Equivalence in `QFTInfra.WickRotationEquivalence` |
+| --- | --- | --- |
+| Existence from arity-linear Schwartz growth | `e_to_r` | `schwartz_iff` |
+| Uniform output growth and uniqueness from the original OS II bound | `e_to_r_osii` | `uniqueness_and_growth_iff` |
+| E0–E4 and Wick pairing for the specified reverse constructor | `r_to_e` | `reverse_iff` |
 
-## References
+[Definitions.lean](verification/Definitions.lean) states the independent propositions using only Mathlib. The [Wightman](verification/WightmanBridge.lean), [OS](verification/OSBridge.lean) and [reverse](verification/ReverseBridge.lean) bridges connect them to the production records and constructor. The external Challenge contains placeholders and emits warnings when compiled. Only its statement types enter the comparison through `type_of%`. The reverse result makes no cross-order growth claim.
 
-- Osterwalder-Schrader, "Axioms for Euclidean Green's Functions" I & II (1973, 1975)
-- Streater-Wightman, "PCT, Spin and Statistics, and All That"
-- Glimm-Jaffe, "Quantum Physics: A Functional Integral Point of View"
-- Reed-Simon, "Methods of Modern Mathematical Physics" I
-- Takesaki, "Theory of Operator Algebras" I, II, III
+## Source
 
-## License
-
-This project is licensed under the Apache License 2.0 — see [LICENSE](LICENSE) for details.
+This local migration preserves the history of [xiyin137/OSreconstruction at cf0904e3](https://github.com/xiyin137/OSreconstruction/tree/cf0904e34a7c146a9f312f601e3707dca4a87697). The Lean project now lives at the repository root. See [LICENSE](LICENSE) and the copyright notices in the source files for attribution.
