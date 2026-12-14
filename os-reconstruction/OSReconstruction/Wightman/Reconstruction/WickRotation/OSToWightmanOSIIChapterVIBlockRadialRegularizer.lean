@@ -448,7 +448,7 @@ theorem osiiStep4FullBlockRadialG_continuous
     ∏ i : Fin k,
       osiiStep4ComplexBlockRadialG q rho
         ((osiiStep4ComplexBlockFlattenMeasurableEquiv k q).symm z i))
-  apply continuous_finset_prod Finset.univ
+  apply continuous_finsetProd Finset.univ
   intro i _hi
   have hblock : Continuous
       (fun z : Fin (k * q) → ℂ =>

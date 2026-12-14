@@ -117,7 +117,7 @@ theorem continuous_multiGapLeftSpectatorConfiguration
   intro j
   apply Continuous.neg
   unfold osiiAxisPairChronologicalPointTranslation
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro r _hr
   by_cases hrj : r.val < j.val
   · simp only [hrj, if_true]
@@ -141,7 +141,7 @@ theorem continuous_multiGapRightSpectatorConfiguration
   intro j
   apply Continuous.neg
   unfold osiiAxisPairChronologicalPointTranslation
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro r _hr
   by_cases hrj : r.val < j.val
   · simp only [hrj, if_true]

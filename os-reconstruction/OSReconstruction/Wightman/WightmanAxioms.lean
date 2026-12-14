@@ -257,7 +257,7 @@ theorem schwartz_nuclear_extension (d n : ℕ)
     content; here it is used only to promote a multilinear map to a `ContinuousMultilinearMap`
     so the nuclear extension theorem can be applied. -/
 theorem exists_continuousMultilinear_ofSeparatelyContinuous {n : ℕ}
-    (Phi : MultilinearMap ℂ (fun _ : Fin n => SchwartzSpacetime d) ℂ)
+    (Phi : MultilinearMap (RingHom.id ℂ) (fun _ : Fin n => SchwartzSpacetime d) ℂ)
     (hPhi : ∀ (i : Fin n) (fs : Fin n → SchwartzSpacetime d),
       Continuous (fun f => Phi (Function.update fs i f))) :
     ∃ PhiCont : ContinuousMultilinearMap ℂ (fun _ : Fin n => SchwartzSpacetime d) ℂ,

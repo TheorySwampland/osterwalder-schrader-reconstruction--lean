@@ -311,7 +311,7 @@ theorem continuous_osiiEuclideanSkewFlow_symm
   intro mu
   simp only [osiiEuclideanSkewFlow_symm_apply, Matrix.mulVec, dotProduct,
     Matrix.transpose_apply]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro nu _
   let ev := realMatrixEntryCLM nu mu
   exact ((ev.continuous.comp (contDiff_osiiRealMatrixExp Y).continuous).comp

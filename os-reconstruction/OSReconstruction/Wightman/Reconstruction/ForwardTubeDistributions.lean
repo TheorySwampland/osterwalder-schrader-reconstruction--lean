@@ -70,7 +70,7 @@ theorem forwardTube_eq_imPreimage (d n : ℕ) [NeZero d] :
 theorem continuous_minkowskiNormSq_ForwardTubeDistributions (d : ℕ) :
     Continuous (fun η : Fin (d + 1) → ℝ => MinkowskiSpace.minkowskiNormSq d η) := by
   simp only [MinkowskiSpace.minkowskiNormSq, MinkowskiSpace.minkowskiInner]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _
   exact ((continuous_const.mul (continuous_apply i)).mul (continuous_apply i))
 

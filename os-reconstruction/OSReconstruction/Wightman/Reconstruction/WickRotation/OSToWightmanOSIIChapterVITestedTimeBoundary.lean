@@ -557,7 +557,7 @@ theorem tendsto_testedBoundaryValue
       (nhds (∑ j ∈ Finset.range (M + 1),
         ((j.factorial : Real)⁻¹ * (-1) ^ j) •
           sliceJet F phi j (unitDirection k))) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro j hj
     simpa only [one_smul] using
       (tendsto_sliceJet_at_positiveHeight hF hC hgrowth heta

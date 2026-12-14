@@ -1283,7 +1283,7 @@ theorem integrable_section43FourierLaplace_iteratedFDerivWordMajorant
             ‖partialFourierSpatial_fun (d := d) (n := n)
               (section43DerivativeWordInput d n r F a) (τ, ξ)‖)
     (volume : Measure (Fin n → ℝ))
-  refine integrable_finset_sum _ ?_
+  refine integrable_finsetSum _ ?_
   intro a _ha
   have hbase :
       Integrable
@@ -1310,7 +1310,7 @@ theorem integral_section43FourierLaplace_iteratedFDerivWordMajorant
   classical
   dsimp [section43FourierLaplace_iteratedFDerivWordMajorant,
     section43FourierLaplace_iteratedFDerivWordMajorantIntegral]
-  rw [MeasureTheory.integral_finset_sum]
+  rw [MeasureTheory.integral_finsetSum]
   · refine Finset.sum_congr rfl ?_
     intro a _ha
     calc

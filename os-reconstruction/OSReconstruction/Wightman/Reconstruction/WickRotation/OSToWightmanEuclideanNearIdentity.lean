@@ -147,7 +147,7 @@ theorem near_identity_invariance_euclidean_distributional
     intro k
     apply continuous_pi
     intro μ
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro ν _
     refine Continuous.mul ?_ continuous_const
     exact (continuous_apply ν).comp ((continuous_apply μ).comp NormedSpace.exp_continuous)

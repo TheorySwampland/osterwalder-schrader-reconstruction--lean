@@ -2313,10 +2313,10 @@ theorem decay_fiberwiseAntiderivRaw {n : ℕ}
         fun i => ihp _ (zeroSlice_lineDerivOp_tailInsert F hzero (Pi.single i 1))
       choose C_tail hC_tail using hIH
       let L₀ : ℂ →L[ℝ] ((Fin (n + 1) → ℝ) →L[ℝ] ℂ) :=
-        ContinuousLinearMap.smulRightL ℝ (Fin (n + 1) → ℝ) ℂ
+        StrongDual.smulRightL ℝ (Fin (n + 1) → ℝ) ℂ
           (ContinuousLinearMap.proj (R := ℝ) (ι := Fin (n + 1)) (φ := fun _ => ℝ) 0)
       let Lᵢ : Fin n → (ℂ →L[ℝ] ((Fin (n + 1) → ℝ) →L[ℝ] ℂ)) := fun i =>
-        ContinuousLinearMap.smulRightL ℝ (Fin (n + 1) → ℝ) ℂ
+        StrongDual.smulRightL ℝ (Fin (n + 1) → ℝ) ℂ
           (ContinuousLinearMap.proj (R := ℝ) (ι := Fin (n + 1)) (φ := fun _ => ℝ) i.succ)
       let fᵢ : Fin n → ((Fin (n + 1) → ℝ) → ℂ) := fun i =>
         fiberwiseAntiderivRaw (∂_{(tailInsertCLM n (Pi.single i (1 : ℝ)))} F)

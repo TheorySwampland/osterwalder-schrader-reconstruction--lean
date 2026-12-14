@@ -518,7 +518,7 @@ theorem continuous_section43FourierLaplace_timeIntegrand_iteratedFDeriv_apply
           partialFourierSpatial_fun (d := d) (n := n)
             (section43DerivativeWordInput d n r F a)
             (τ, section43QSpatial (d := d) (n := n) q) := by
-    refine continuous_finset_sum Finset.univ fun a _ha => ?_
+    refine continuous_finsetSum Finset.univ fun a _ha => ?_
     have hscalar :=
       continuous_section43DerivativeWordScalar d n r a m
     have hP : Continuous fun τ : Fin n → ℝ =>

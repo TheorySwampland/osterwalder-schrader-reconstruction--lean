@@ -590,7 +590,7 @@ theorem forwardConeAbs_salient (d n : ℕ) [NeZero d] :
         ∑ i : Fin d, (w j (Fin.succ i) -
           (if h : j.val = 0 then 0 else w (⟨j.val - 1, by omega⟩ : Fin n) (Fin.succ i))) ^ 2
       have hS_cont : Continuous spatial_sq_sum := by
-        apply continuous_finset_sum
+        apply continuous_finsetSum
         intro i _
         apply Continuous.pow
         apply Continuous.sub

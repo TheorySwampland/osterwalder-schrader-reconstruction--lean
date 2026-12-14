@@ -354,7 +354,7 @@ noncomputable def dampedGaussianMLM
     (U : P.CommonRate)
     (c : ℝ) (hc : 0 < c)
     (z : osiiAxisPairIndex (k * d) → ℂ) :
-    MultilinearMap ℂ
+    MultilinearMap (RingHom.id ℂ)
       (fun _ : Fin n => SchwartzSpacetime d) ℂ :=
   OSIIAxisPairSourcewiseMZFamily.integralMultilinearMap
     volume (SCV.gaussianKernel c z)

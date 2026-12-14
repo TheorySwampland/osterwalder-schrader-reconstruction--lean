@@ -42,7 +42,7 @@ theorem continuous_finsetSpatialSchwartzSeminorm
         schwartzSeminormFamily ℂ
           (Section43SpatialSpace d k) ℂ i) x)
   simpa only [sum_apply] using
-    (continuous_finset_sum s fun i _ =>
+    (continuous_finsetSum s fun i _ =>
       (schwartz_withSeminorms ℂ
         (Section43SpatialSpace d k) ℂ).continuous_seminorm i)
 

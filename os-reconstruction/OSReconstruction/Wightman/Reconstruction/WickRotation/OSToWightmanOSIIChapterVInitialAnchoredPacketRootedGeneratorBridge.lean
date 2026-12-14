@@ -1665,7 +1665,7 @@ theorem continuousOn_spatialHermiteGeneratorFiniteShellOfOS_bridge
         i timeScale shell
         (osiiPositiveRealTimeEmbed
           (generatorBridgeVariation i τ t)) F]
-  refine continuousOn_finset_sum (Finset.range shell) ?_
+  refine continuousOn_finsetSum (Finset.range shell) ?_
   intro mode hmode
   let leftVector : OSHilbertSpace OS :=
     D.leftSpatialHermiteGeneratorField i timeScale mode

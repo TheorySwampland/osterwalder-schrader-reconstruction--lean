@@ -45,7 +45,7 @@ theorem isOpen_osiiAxisPairLogDomain :
   have hcont :
       Continuous fun r : osiiAxisPairIndex d → ℂ =>
         ∑ a : osiiAxisPairIndex d, |(r a).im| := by
-    exact continuous_finset_sum _ fun a _ =>
+    exact continuous_finsetSum _ fun a _ =>
       (Complex.continuous_im.comp (continuous_apply a)).abs
   simpa [osiiAxisPairLogDomain] using isOpen_lt hcont continuous_const
 

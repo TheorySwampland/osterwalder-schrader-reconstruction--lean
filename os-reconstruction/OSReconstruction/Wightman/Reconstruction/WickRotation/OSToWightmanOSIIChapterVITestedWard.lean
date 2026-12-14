@@ -219,7 +219,7 @@ theorem timeWardDefect_positiveReal
           simp only [timeWardDefect, osiiPositiveRealTimeEmbed, p, q,
             Finset.sum_mul, add_mul]
       _ = ∑ j : Fin k, ∫ s, (p j s * phi s + q j s * phi s) :=
-        integral_finset_sum _ (fun j _ => (hp j).add (hq j))
+        integral_finsetSum _ (fun j _ => (hp j).add (hq j))
       _ = ∑ j : Fin k, ((∫ s, p j s * phi s) + (∫ s, q j s * phi s)) := by
         apply Finset.sum_congr rfl
         intro j _

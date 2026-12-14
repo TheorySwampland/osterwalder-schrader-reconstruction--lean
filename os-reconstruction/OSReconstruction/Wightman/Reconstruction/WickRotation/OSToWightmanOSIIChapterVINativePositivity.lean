@@ -99,9 +99,9 @@ theorem finiteSourceQuadratic_nonneg
       initial.strictGeneratedFullBoundary lgc (n.val + m.val)
         ((p n).conjTensorProduct (p m))
   have hQ : Continuous Q := by
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro n _
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro m _
     have hpair : Continuous
         (fun p : (n : Fin (B + 1)) -> SchwartzNPoint d n.val => (p n, p m)) :=

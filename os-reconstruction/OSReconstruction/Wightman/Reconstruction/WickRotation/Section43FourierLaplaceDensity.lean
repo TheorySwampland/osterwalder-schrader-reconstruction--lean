@@ -1005,7 +1005,7 @@ theorem section43OneSidedLaplaceSchwartzRepresentative1D_iteratedDeriv_eq_integr
     simpa [χ, K, mul_assoc] using hpoint
   rw [section43OneSidedLaplaceSchwartzRepresentative1D_iteratedDeriv_formula]
   rw [hkernel_integral]
-  rw [MeasureTheory.integral_finset_sum]
+  rw [MeasureTheory.integral_finsetSum]
   · refine Finset.sum_congr rfl ?_
     intro i hi
     unfold section43OneSidedLaplaceRawDerivCandidate

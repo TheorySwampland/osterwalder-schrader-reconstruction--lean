@@ -244,11 +244,11 @@ noncomputable def integralMultilinearMap
     (μ : Measure α)
     (K : α → ℂ)
     (T : α →
-      MultilinearMap ℂ
+      MultilinearMap (RingHom.id ℂ)
         (fun _ : ι => SchwartzSpacetime d) ℂ)
     (hInt : ∀ fs : ι → SchwartzSpacetime d,
       Integrable (fun x => K x * T x fs) μ) :
-    MultilinearMap ℂ
+    MultilinearMap (RingHom.id ℂ)
       (fun _ : ι => SchwartzSpacetime d) ℂ where
   toFun := fun fs => ∫ x, K x * T x fs ∂μ
   map_update_add' := by

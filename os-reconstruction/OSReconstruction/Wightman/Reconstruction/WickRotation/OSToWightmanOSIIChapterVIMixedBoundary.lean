@@ -494,7 +494,7 @@ theorem continuous_mixedBoundaryBilinearMap
   let SpatialTest := SchwartzMap (Section43SpatialSpace d k) Complex
   let X := TimeTest × SpatialTest
   let B := G.mixedBoundaryBilinearMap
-  let Phi : MultilinearMap Complex (fun _ : Fin 2 => X) Complex :=
+  let Phi : MultilinearMap (RingHom.id Complex) (fun _ : Fin 2 => X) Complex :=
     { toFun := fun fs => B (fs 0).1 (fs 1).2
       map_update_add' := by
         intro hdec fs i x y

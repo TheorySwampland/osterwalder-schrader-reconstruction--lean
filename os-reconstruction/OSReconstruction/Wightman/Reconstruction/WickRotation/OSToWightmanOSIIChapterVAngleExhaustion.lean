@@ -309,7 +309,7 @@ theorem tendsto_binomialPartialSum_div_two_pow (i : ℕ) :
     funext N
     simp [binomialPartialSum, Finset.sum_div]]
   simpa using
-    (tendsto_finset_sum (Finset.range i) fun j _ =>
+    (tendsto_finsetSum (Finset.range i) fun j _ =>
       tendsto_choose_div_two_pow j)
 
 /-- The explicit quantitative constant for coordinate `i + 1`. -/

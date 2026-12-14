@@ -70,7 +70,7 @@ theorem continuous_minkowskiNormSq :
     Continuous (fun v : Fin (d + 1) → ℝ =>
       MinkowskiSpace.minkowskiNormSq d v) := by
   unfold MinkowskiSpace.minkowskiNormSq MinkowskiSpace.minkowskiInner
-  exact continuous_finset_sum _ (fun μ _ =>
+  exact continuous_finsetSum _ (fun μ _ =>
     (continuous_const.mul (continuous_apply μ)).mul (continuous_apply μ))
 
 /-- Updating only the time coordinate changes the Minkowski square by the

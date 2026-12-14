@@ -246,7 +246,7 @@ lemma integrable_schwartz_fubini_finset_sum_seminorm_weight {m : ℕ}
       Integrable
         (fun x => ∑ i ∈ s,
           SchwartzMap.seminorm ℝ i.1 i.2 (g x) * ‖f x‖) := by
-    exact MeasureTheory.integrable_finset_sum s fun i _hi =>
+    exact MeasureTheory.integrable_finsetSum s fun i _hi =>
       integrable_schwartz_fubini_seminorm_weight
         g f hg_cont hg_bound i.1 i.2
   convert hsum using 1

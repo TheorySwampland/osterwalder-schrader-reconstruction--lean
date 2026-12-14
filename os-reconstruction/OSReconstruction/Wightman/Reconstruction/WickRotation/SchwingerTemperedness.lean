@@ -549,7 +549,7 @@ theorem bhw_euclidean_kernel_measurable {d n : ℕ} [NeZero d]
   -- Continuity of shiftFn
   have hA_cont : Continuous A := by
     refine continuous_const.add ?_
-    refine continuous_finset_sum Finset.univ fun i _ => ?_
+    refine continuous_finsetSum Finset.univ fun i _ => ?_
     exact continuous_abs.comp ((continuous_apply (0 : Fin (d + 1))).comp (continuous_apply i))
   have hshift_cont : Continuous shiftFn := by
     refine continuous_pi fun k => continuous_pi fun μ => ?_

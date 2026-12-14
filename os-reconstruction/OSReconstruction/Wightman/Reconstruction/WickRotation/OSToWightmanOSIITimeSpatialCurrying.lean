@@ -381,7 +381,7 @@ theorem continuousOn_osiiMovingSpatialSlicePairing
             schwartzSeminormFamily ℂ
               (Section43SpatialSpace d k) ℂ i) x)
     simp_rw [map_sum, Finset.sum_apply]
-    exact continuous_finset_sum _ fun i _ =>
+    exact continuous_finsetSum _ fun i _ =>
       (schwartz_withSeminorms ℂ
         (Section43SpatialSpace d k) ℂ).continuous_seminorm i
   intro τ hτ
@@ -922,7 +922,7 @@ theorem existsUnique_osiiSpatialDistribution_of_compactSupport_tendsto_of_pointw
           ℝ
           (∑ i ∈ s, pFamily i) x)
     simp_rw [map_sum, Finset.sum_apply]
-    exact continuous_finset_sum _ fun i _ =>
+    exact continuous_finsetSum _ fun i _ =>
       (schwartz_withSeminorms ℝ
         (Section43SpatialSpace d k) ℂ).continuous_seminorm i
   have hcauchy :

@@ -25,7 +25,7 @@ variable {K E G : Type*}
 /-- The separately-continuous multilinear theorem with a normed target. -/
 theorem multilinear_continuous_of_separatelyContinuous_normedTarget
     {n : Nat}
-    (Phi : MultilinearMap K (fun _ : Fin n => E) G)
+    (Phi : MultilinearMap (RingHom.id K) (fun _ : Fin n => E) G)
     (hPhi : forall (i : Fin n) (fs : Fin n -> E),
       Continuous (fun f => Phi (Function.update fs i f))) :
     Continuous Phi := by
@@ -243,7 +243,7 @@ theorem pointwiseBounded_cmm_encodedHermite_polyBounded
       BoundedContinuousFunction.ofNormedAddCommGroupDiscrete
         (fun i : J => T i fs) (sourceBound fs) (source_bound fs)
   let Phi :
-      MultilinearMap Complex
+      MultilinearMap (RingHom.id Complex)
         (fun _ : Fin n => SchwartzMap D Complex) (J →ᵇ G) :=
     { toFun := familyValue
       map_update_add' := by

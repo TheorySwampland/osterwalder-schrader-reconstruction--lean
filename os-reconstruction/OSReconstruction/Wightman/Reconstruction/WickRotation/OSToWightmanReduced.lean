@@ -202,7 +202,7 @@ theorem continuous_minkowskiNormSq_OSToWightmanReduced :
       MinkowskiSpace.minkowskiNormSq d ζ) := by
   have _ : NeZero d := inferInstance
   unfold MinkowskiSpace.minkowskiNormSq MinkowskiSpace.minkowskiInner
-  exact continuous_finset_sum _ (fun μ _ =>
+  exact continuous_finsetSum _ (fun μ _ =>
     (continuous_const.mul (continuous_apply μ)).mul (continuous_apply μ))
 
 omit [NeZero d] in

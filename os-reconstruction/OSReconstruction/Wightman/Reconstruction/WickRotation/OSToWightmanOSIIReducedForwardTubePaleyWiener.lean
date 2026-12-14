@@ -90,7 +90,7 @@ theorem osiiProductForwardConeReal_salient (d m : Nat) :
     let timeSq : (Fin m -> Fin (d + 1) -> Real) -> Real :=
       fun w => (w j 0) ^ 2
     have hspatial_cont : Continuous spatialSq := by
-      apply continuous_finset_sum
+      apply continuous_finsetSum
       intro a _
       exact
         ((continuous_apply a.succ).comp (continuous_apply j)).pow 2

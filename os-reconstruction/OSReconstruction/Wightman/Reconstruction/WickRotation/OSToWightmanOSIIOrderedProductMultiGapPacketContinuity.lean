@@ -22,7 +22,7 @@ theorem continuous_osiiAxisPairChronologicalGapTranslation
       (fun x : Fin k → osiiAxisPairIndex d → ℝ =>
         osiiAxisPairChronologicalGapTranslation T x i) := by
   unfold osiiAxisPairChronologicalGapTranslation
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro a _ha
   have hcoord :
       Continuous
@@ -38,7 +38,7 @@ theorem continuous_osiiAxisPairChronologicalPointTranslationWithoutGap
         osiiAxisPairChronologicalPointTranslationWithoutGap
           T x selected j) := by
   unfold osiiAxisPairChronologicalPointTranslationWithoutGap
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _hi
   by_cases hij : i.val < j.val
   · simpa [hij] using
@@ -198,7 +198,7 @@ theorem continuous_osiiAxisPairFrozenTranslation_logBase
           (d := d) T
           (osiiAxisPairPositiveCoefficients (x q.1)) q.2) := by
   unfold osiiAxisPairFrozenTranslation
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro b _hb
   have hcoord :
       Continuous

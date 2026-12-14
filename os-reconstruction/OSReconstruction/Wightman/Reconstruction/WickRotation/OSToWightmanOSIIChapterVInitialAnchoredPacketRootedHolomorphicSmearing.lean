@@ -955,7 +955,7 @@ theorem
                 (generatorBridgeVariation i τ
                   (τ i.bridgeGlobalIndex + t)))) *
             coefficient mode := by
-              rw [MeasureTheory.integral_finset_sum _
+              rw [MeasureTheory.integral_finsetSum _
                 (fun mode _ => (hint mode).mul_const (coefficient mode))]
     _ =
       ∫ t : ℝ,

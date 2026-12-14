@@ -59,8 +59,8 @@ theorem isOpen_osiiAxisPairMultiGapLogDomain :
       Continuous
         (fun r : Fin k → osiiAxisPairIndex d → ℂ =>
           ∑ i : Fin k, ∑ a : osiiAxisPairIndex d, |(r i a).im|) := by
-    exact continuous_finset_sum _ fun i _ =>
-      continuous_finset_sum _ fun a _ =>
+    exact continuous_finsetSum _ fun i _ =>
+      continuous_finsetSum _ fun a _ =>
         (Complex.continuous_im.comp
           ((continuous_apply a).comp (continuous_apply i))).abs
   simpa [osiiAxisPairMultiGapLogDomain] using
@@ -274,7 +274,7 @@ def toMultilinearMapAt
     (P : OSIIAxisPairMultiGapSourcewiseMZFamily d n k)
     (z : Fin k → osiiAxisPairIndex d → ℂ)
     (hz : z ∈ osiiAxisPairMultiGapLogDomain d k) :
-    MultilinearMap ℂ
+    MultilinearMap (RingHom.id ℂ)
       (fun _ : Fin n => SchwartzSpacetime d) ℂ := by
   classical
   exact

@@ -52,7 +52,7 @@ def momentPoly (d : ℕ) (u : Fin (d + 1) → ℝ) : Polynomial ℝ :=
 /-- The moment polynomial evaluated at t equals the dot product ⟨p(t), u⟩. -/
 theorem momentPoly_eval (u : Fin (d + 1) → ℝ) (t : ℝ) :
     (momentPoly d u).eval t = ∑ i : Fin (d + 1), u i * t ^ (i : ℕ) := by
-  simp [momentPoly, Polynomial.eval_finset_sum, Polynomial.eval_mul,
+  simp [momentPoly, Polynomial.eval_finsetSum, Polynomial.eval_mul,
     Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
 
 /-- If u ≠ 0, then momentPoly d u is a nonzero polynomial. -/
@@ -275,11 +275,11 @@ theorem exists_universal_projection_constant (n : ℕ) :
       ∏ p : P, momentProjection d t (U p)) := by
     intro t
     simpa using
-      (continuous_finset_prod (Finset.univ : Finset P) (fun p hp =>
+      (continuous_finsetProd (Finset.univ : Finset P) (fun p hp =>
         by
           unfold momentProjection
           apply Continuous.abs
-          refine continuous_finset_sum Finset.univ ?_
+          refine continuous_finsetSum Finset.univ ?_
           intro i hi
           exact continuous_const.mul ((continuous_apply i).comp (continuous_apply p))))
   have hG_cont : Continuous G := by

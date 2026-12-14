@@ -1487,8 +1487,8 @@ theorem continuous_rToE_finiteSection43Quadratic
     (B : ℕ) :
     Continuous (rToE_finiteSection43Quadratic (d := d) Wfn hSupp B) := by
   unfold rToE_finiteSection43Quadratic
-  refine continuous_finset_sum _ (fun n _hn => ?_)
-  refine continuous_finset_sum _ (fun m _hm => ?_)
+  refine continuous_finsetSum _ (fun n _hn => ?_)
+  refine continuous_finsetSum _ (fun m _hm => ?_)
   have hcoords :
       Continuous
         (fun u : Section43FiniteComponentProduct d B => (u n, u m)) :=
@@ -1971,8 +1971,8 @@ theorem OSInnerProduct_constructSchwinger_tendsto_of_componentwise
     rfl
   refine Filter.Tendsto.congr' (Filter.Eventually.of_forall fun N => (hOS_eq N).symm) ?_
   rw [hF_eq]
-  refine tendsto_finset_sum _ (fun n _hn => ?_)
-  refine tendsto_finset_sum _ (fun m _hm => ?_)
+  refine tendsto_finsetSum _ (fun n _hn => ?_)
+  refine tendsto_finsetSum _ (fun m _hm => ?_)
   have hzeroDiag :
       Tendsto
         (fun N =>

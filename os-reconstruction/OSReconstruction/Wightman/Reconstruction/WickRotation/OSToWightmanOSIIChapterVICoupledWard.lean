@@ -108,7 +108,7 @@ theorem coupledTimeSlice_boost_tensor_compact
         rw [hfirst, integral_const_mul, integral_const_mul] at hsum
         exact hsum.symm
       _ = ∫ x, ∑ j : Fin k, (I * P j x + R j x + I * (y j : Complex) * Q j x) :=
-        (integral_finset_sum _ (fun j _ =>
+        (integral_finsetSum _ (fun j _ =>
           (((hP j).const_mul I).add (hR j)).add
             ((hQ j).const_mul (I * (y j : Complex))))).symm
       _ = 0 := by simp only [hpoint, integral_zero]

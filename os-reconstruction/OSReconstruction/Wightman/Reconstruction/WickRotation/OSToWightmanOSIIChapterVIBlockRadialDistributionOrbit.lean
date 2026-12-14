@@ -147,7 +147,7 @@ theorem continuous_pairing_joint_apply_on_compact
     Continuous
       (fun p : Z × X => C.pairing OS lgc (f p.2) p.1.1) := by
   unfold pairing
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro a _ha
   let A := (C.sourcewisePacketData OS lgc a).schwartzDistributionFamily
   have hsource : Continuous

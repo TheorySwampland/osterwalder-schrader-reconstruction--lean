@@ -5,7 +5,7 @@ module
 public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVICoupledTimeDerivative
 public import OSReconstruction.Wightman.Reconstruction.WickRotation.OSToWightmanOSIIChapterVISingularTaylorBoundary
 public import OSReconstruction.SCV.ConeCutoffSchwartz
-public import Mathlib.Topology.Algebra.Module.StrongTopology
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
 @[expose] public section
 
