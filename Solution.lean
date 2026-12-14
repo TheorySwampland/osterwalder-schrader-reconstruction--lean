@@ -4,8 +4,8 @@ public import QFTInfra.WickRotationReconstruction.Definition
 public import QFTInfra.OsterwalderSchraderAxiom.LinearGrowth
 public import QFTInfra.WightmanAxiom.LinearGrowth
 
-public import OSReconstruction.WickRotation.Continuation
-public import OSReconstruction.WickRotation.Euclidean
+public import OSReconstruction.Adapter.Continuation
+public import OSReconstruction.Adapter.Euclidean
 public import OSReconstruction.Wightman.Reconstruction.Main
 
 /-! # Osterwalder–Schrader reconstruction in the QFT conventions -/

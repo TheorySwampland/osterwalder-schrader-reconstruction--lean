@@ -1,6 +1,6 @@
 module
 
-public import OSReconstruction.WickRotation.Wightman
+public import OSReconstruction.Adapter.Wightman
 public import OSReconstruction.Wightman.Reconstruction.WickRotation.BHWTranslation
 
 /-! # Equality of the reverse Schwinger constructors -/

@@ -1,6 +1,6 @@
 # Osterwalder–Schrader reconstruction
 
-[Solution.lean](Solution.lean) proves existence, uniqueness with the OS II growth bound, and reverse Wick rotation with the specified Schwinger constructor. The [production theorems](OSReconstruction/Wightman/Reconstruction/Main.lean) connect directly to the QFT definitions through [Euclidean](OSReconstruction/WickRotation/Euclidean.lean), [Wightman](OSReconstruction/WickRotation/Wightman.lean) and [continuation](OSReconstruction/WickRotation/Continuation.lean) lemmas.
+[Solution.lean](Solution.lean) proves existence, uniqueness with the OS II growth bound, and reverse Wick rotation with the specified Schwinger constructor. The [production theorems](OSReconstruction/Wightman/Reconstruction/Main.lean) connect directly to the QFT definitions through [Euclidean](OSReconstruction/Adapter/Euclidean.lean), [Wightman](OSReconstruction/Adapter/Wightman.lean) and [continuation](OSReconstruction/Adapter/Continuation.lean) lemmas.
 
 ## Build
 
