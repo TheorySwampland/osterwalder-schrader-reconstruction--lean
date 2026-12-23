@@ -4,7 +4,7 @@
 
 ## Build
 
-Use elan with Lean `v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib, GaussianField and the QFT comparator. If you have no shared Mathlib cache, run `lake exe cache get` first.
+Use elan with Lean `v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib, GaussianField and the QFT comparator. If you have no shared Mathlib cache, run `lake exe cache get` first. The QFT comparator is a private repository, so a fresh clone builds only with access to it. The same sources are built from public dependencies in [three-dimensional-ising-model-lean](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/tree/main/vendor/os-reconstruction).
 
 ```sh
 lake build
