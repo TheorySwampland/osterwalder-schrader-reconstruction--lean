@@ -14,7 +14,7 @@ The [separate continuity proof](OSReconstruction/Vendor/SeparatelyContMultilinea
 
 ## Comparator
 
-[Challenge.lean](Challenge.lean) is the unchanged [QFT challenge at 4bc5a05d](https://github.com/ACACIA0047/constructive-qft-comparator/blob/4bc5a05d6120160a4e9ecd4424a2bf5c6df6bc07/QFTInfra/WickRotationReconstruction/Challenge.lean). Only the challenge contains placeholders. The default build compiles the production library and Solution independently of Challenge.
+[Challenge.lean](Challenge.lean) is the unchanged [QFT challenge at 4bc5a05d](https://github.com/ACACIA0047/constructive-qft--comparator/blob/4bc5a05d6120160a4e9ecd4424a2bf5c6df6bc07/QFTInfra/WickRotationReconstruction/Challenge.lean). Only the challenge contains placeholders. The default build compiles the production library and Solution independently of Challenge.
 
 On Linux with Bubblewrap, `lake comparator` checks all three theorem names in [comparator.json](comparator.json). On macOS, `lake comparator --inadvisably-no-sandbox` is a development check for trusted local sources only.
 
